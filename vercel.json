@@ -447,6 +447,21 @@
       "source": "/wp-content/uploads/2023/06/jun-zhao-resume.pdf/",
       "destination": "/jun-zhao-resume.pdf",
       "permanent": true
+    },
+    {
+      "source": "/golden-hour",
+      "destination": "/#golden-hour",
+      "permanent": false
+    },
+    {
+      "source": "/golden-hour/",
+      "destination": "/#golden-hour",
+      "permanent": false
+    },
+    {
+      "source": "/golden-hour/index.html",
+      "destination": "/#golden-hour",
+      "permanent": false
     }
   ]
 }
