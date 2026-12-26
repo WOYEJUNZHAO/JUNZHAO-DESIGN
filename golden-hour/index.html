@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Golden Hour Perfume</title>
+<meta name="description" content="Golden Hour: a perfume bottle and emblem modeled in Rhino and rendered as a CGI study. Packaging & 3D personal project by Jun Zhao.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Layout: a dark, warm-lit study. Full-bleed hero → story → moodboard of three → emblem macro → form pair → details → light study grid → closing frame.
+   One committed look on purpose: a dim studio with amber light, like the renders themselves. */
+:root{
+  color-scheme:dark;
+  --night:#0d0907;
+  --umber:#1a120d;
+  --line:#2e221a;
+  --sand:#f1e7dc;
+  --dust:#a8968a;
+  --amber:#f0a043;
+  --oxblood:#5a1612;
+  --sans:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  --gl:max(16px,env(safe-area-inset-left,0px));
+  --gr:max(16px,env(safe-area-inset-right,0px));
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--sand);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.pad{padding-left:var(--gl);padding-right:var(--gr)}
+@media (min-width:900px){.pad{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}}
+.wrap{max-width:1320px;margin:0 auto}
+.k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dust)}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--night)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--night) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;padding-block:18px}
+.logo{font-weight:600;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.logo i{font-style:normal;font-weight:400;margin-left:.22em}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:24px;flex-wrap:wrap}
+.nav ul a{text-decoration:none;font-size:15px;color:var(--dust);transition:color .2s}
+.nav ul a:hover,.nav ul a[aria-current="page"]{color:var(--sand)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--umber)}
+.hero img{width:100%;height:clamp(460px,38vw,760px);object-fit:cover;object-position:62% 50%;animation:breathe 14s var(--ease) both}
+@keyframes breathe{from{transform:scale(1.06);filter:brightness(.7)}to{transform:none;filter:none}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,9,7,.82) 0%,rgba(13,9,7,.35) 42%,transparent 70%),linear-gradient(0deg,var(--night) 0%,transparent 30%)}
+.hero-copy{position:absolute;left:0;right:0;bottom:clamp(28px,6vw,80px);z-index:1}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,10vw,164px);line-height:.84;letter-spacing:-.02em;margin:14px 0 0}
+.hero h1 em{color:var(--amber)}
+.hero p{margin:18px 0 0;max-width:30ch;font-size:clamp(17px,1.4vw,21px);color:var(--sand);opacity:.86}
+
+@media (max-width:760px){
+  .hero img{height:300px;object-position:58% 50%}
+  .hero::after{inset:0 0 auto;height:300px;background:linear-gradient(0deg,var(--night) 0%,transparent 40%)}
+  .hero-copy{position:static;padding-block:8px 8px}
+  .hero h1{font-size:clamp(60px,18vw,88px)}
+}
+/* meta */
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-block:28px;border-bottom:1px solid var(--line)}
+.meta div{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:15px}
+@media (max-width:760px){.meta{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+
+/* sections */
+section{padding-block:clamp(64px,9vw,128px)}
+.text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 56px;align-items:start}
+.text h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.6vw,68px);line-height:.98;letter-spacing:-.01em;margin:10px 0 0;text-wrap:balance}
+.text .body{display:flex;flex-direction:column;gap:16px;max-width:60ch}
+.text .body p{margin:0;font-size:clamp(17px,1.3vw,20px);line-height:1.6;color:#e6dbcf}
+.text .lead{font-size:clamp(22px,2vw,30px)!important;line-height:1.35!important;color:var(--sand)!important;font-weight:300}
+@media (max-width:820px){.text{grid-template-columns:1fr}}
+
+/* moodboard */
+.mood{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(40px,5vw,72px)}
+.mood figure{margin:0;display:flex;flex-direction:column;gap:14px;min-width:0}
+.mood .ph{aspect-ratio:2/3;overflow:hidden;border-radius:3px;background:var(--umber)}
+.mood .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.mood figure:hover .ph img{transform:scale(1.04)}
+.mood b{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1}
+.mood .arrow{display:flex;gap:10px;align-items:baseline;font-size:15px;color:var(--dust)}
+.mood .arrow span{color:var(--amber)}
+.credit{margin-top:20px;font-size:13px;color:var(--dust)}
+@media (max-width:760px){.mood{grid-template-columns:1fr}.mood .ph{aspect-ratio:4/5}}
+
+/* emblem */
+.emblem{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.macro{position:relative;overflow:hidden;border-radius:3px}
+.macro img{width:100%}
+.anat{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.anat li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding-block:14px;border-bottom:1px solid var(--line);font-size:16px;color:#e6dbcf}
+.anat li b{font-weight:500;color:var(--amber);font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding-top:3px}
+@media (max-width:820px){.emblem{grid-template-columns:1fr}}
+
+/* frames */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(40px,5vw,72px)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(40px,5vw,72px)}
+.frame{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.frame .im{overflow:hidden;border-radius:3px;background:var(--umber)}
+.frame .im img{width:100%;transition:transform 1.4s var(--ease)}
+.frame:hover .im img{transform:scale(1.03)}
+.frame figcaption{font-size:14px;color:var(--dust)}
+@media (max-width:760px){.pair,.trio{grid-template-columns:1fr}}
+.wide{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-top:clamp(40px,5vw,72px);align-items:end}
+@media (max-width:760px){.wide{grid-template-columns:1fr}}
+
+/* closing */
+.close{position:relative;overflow:hidden;padding:0}
+.close img{width:100%;height:clamp(320px,44vw,640px);object-fit:cover;object-position:58% 50%}
+.close .cap{position:absolute;inset:auto 0 0;padding-block:clamp(24px,4vw,48px);background:linear-gradient(0deg,rgba(13,9,7,.9),transparent)}
+.close .cap p{margin:0;font-family:var(--serif);font-size:clamp(28px,3.6vw,52px);line-height:1.05;max-width:22ch}
+.end{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:44px 64px;border-top:1px solid var(--line)}
+.end a{text-decoration:none}
+.end .back{font-size:15px;color:var(--dust)}
+.end .back:hover{color:var(--sand)}
+.end .next{font-family:var(--serif);font-size:clamp(26px,3vw,40px);display:flex;gap:14px;align-items:baseline}
+.end .next span{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dust)}
+.end .next:hover em{color:var(--amber)}
+.end .next em{font-style:normal;transition:color .2s}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav class="nav pad" aria-label="Site">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Jun<i>Zhao</i></a>
+    <ul>
+      <li><a href="../index.html#branding">Branding</a></li>
+      <li><a href="../index.html#website">Website</a></li>
+      <li><a href="../index.html#uiux">UIUX</a></li>
+      <li><a href="../index.html#pack3d" aria-current="page">Packaging &amp; 3D</a></li>
+      <li><a href="../index.html#graphic">Graphic</a></li>
+      <li><a href="../index.html#about">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <img src="images/desert-glow.webp" alt="The Golden Hour bottle on red sand at sunset, beside a rock" width="2172" height="724" fetchpriority="high">
+  <div class="hero-copy pad"><div class="wrap">
+    <span class="k">Packaging &amp; 3D · Perfume CGI · Personal project</span>
+    <h1>Golden<br><em>Hour</em></h1>
+    <p>A perfume that holds the last light of the day, from the first sketch to the final render.</p>
+  </div></div>
+</header>
+
+<div class="pad"><div class="wrap meta">
+  <div><span class="k">Project</span><span>Personal concept</span></div>
+  <div><span class="k">Role</span><span>Concept, bottle and emblem design, 3D modeling, rendering</span></div>
+  <div><span class="k">Modeling</span><span>Rhino</span></div>
+  <div><span class="k">Focus</span><span>Glass form, emblem, light</span></div>
+</div></div>
+
+<section class="pad">
+  <div class="wrap text">
+    <div><span class="k">01 · Where it started</span><h2>Learning a new tool on the side</h2></div>
+    <div class="body">
+      <p class="lead">I started learning Rhino while I was working at Hunter Amenities.</p>
+      <p>My role there was graphic design, but I wanted to keep growing beyond it. Part of my job was packaging design, and some of the packages I worked on kept giving me ideas of my own. I couldn't stop sketching concepts that went past the brief.</p>
+      <p>Golden Hour is one of those ideas, built all the way through as my own project: the bottle, the emblem on it, and the renders that show it off.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pad" style="padding-top:0">
+  <div class="wrap">
+    <div class="text">
+      <div><span class="k">02 · Inspiration</span><h2>Three pictures of warm light</h2></div>
+      <div class="body"><p>I wanted the bottle to feel like the moment the sun sits on the horizon. I gathered three images and kept going back to them while I designed.</p></div>
+    </div>
+    <div class="mood">
+      <figure><div class="ph"><img src="images/mood-sunset.webp" alt="The sun setting over the sea, the sky glowing orange" width="1000" height="1500" loading="lazy"></div>
+        <b>Sunset over the sea</b><p class="arrow"><span>→</span>The amber of the liquid, and the sun and waves in the emblem.</p></figure>
+      <figure><div class="ph"><img src="images/mood-canyon.webp" alt="Light falling into a narrow sandstone canyon with layered walls" width="1000" height="1333" loading="lazy"></div>
+        <b>Canyon rock</b><p class="arrow"><span>→</span>Layered glass shoulders, and the deep red of the cap.</p></figure>
+      <figure><div class="ph"><img src="images/mood-flamingo.webp" alt="Orange flamingos standing in still water, lit from the side" width="1000" height="1500" loading="lazy"></div>
+        <b>Flamingos in still water</b><p class="arrow"><span>→</span>The long-necked bird standing in the waves.</p></figure>
+    </div>
+    <p class="credit">Moodboard photos from Pexels: Eduraw, Johan van Geijl and Sulaiman Khan.</p>
+  </div>
+</section>
+
+<section class="pad" style="background:var(--umber)">
+  <div class="wrap emblem">
+    <figure class="macro" style="margin:0"><img src="images/emblem.webp" alt="Close-up of the raised emblem: a wading bird in front of a setting sun, above three lines of waves, inside an arch" width="1200" height="1200" loading="lazy"></figure>
+    <div class="text" style="grid-template-columns:1fr">
+      <div><span class="k">03 · The emblem</span><h2>A window onto the evening</h2></div>
+      <div class="body">
+        <p>All three inspirations meet in one small mark. An arched window frames the scene, and it is raised in gold so it catches the light through the liquid.</p>
+        <ul class="anat">
+          <li><b>Arch</b>A window shape, so the label reads like a view out at dusk.</li>
+          <li><b>Sun</b>A full gold disc, low behind the bird.</li>
+          <li><b>Bird</b>Long neck and legs from the flamingos, with a warm red wing.</li>
+          <li><b>Waves</b>Three lines of sea under its feet.</li>
+          <li><b>Type</b>GOLDEN HOUR in wide, friendly capitals, set in gold below.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="wrap">
+    <div class="text">
+      <div><span class="k">04 · The bottle</span><h2>Layers, like canyon stone</h2></div>
+      <div class="body"><p>The body is a heavy square of glass. Its shoulders step in, layer by layer, like the walls of the canyon, and every cut edge picks up a line of light. The cap is a deep oxblood block with bevelled corners, the colour of rock in shadow.</p></div>
+    </div>
+    <div class="pair">
+      <figure class="frame"><div class="im"><img src="images/front.webp" alt="Golden Hour bottle, front view" width="1200" height="1200" loading="lazy"></div><figcaption>Front. The emblem sits centred in the liquid.</figcaption></figure>
+      <figure class="frame"><div class="im"><img src="images/angle-45.webp" alt="Golden Hour bottle at a 45 degree angle" width="1200" height="1200" loading="lazy"></div><figcaption>45°. The stepped shoulders and faceted edges.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pad" style="padding-top:0">
+  <div class="wrap">
+    <div class="text">
+      <div><span class="k">05 · Details</span><h2>Gold where your hand goes</h2></div>
+      <div class="body"><p>Under the cap, a square gold sprayer echoes the shape of the bottle. Square on square, so even the parts you only see when you use it belong to the same family.</p></div>
+    </div>
+    <div class="wide">
+      <figure class="frame"><div class="im"><img src="images/spray.webp" alt="Macro of the square gold sprayer on top of the glass" width="1200" height="1200" loading="lazy"></div><figcaption>The sprayer, close up.</figcaption></figure>
+      <figure class="frame"><div class="im"><img src="images/open.webp" alt="The bottle with its cap set beside it" width="1200" height="1200" loading="lazy"></div><figcaption>Cap off, sprayer ready.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pad" style="padding-top:0">
+  <div class="wrap">
+    <div class="text">
+      <div><span class="k">06 · Light study</span><h2>One bottle, turned in the light</h2></div>
+      <div class="body"><p>I lit every shot from one warm side and let the other fall into shadow, so the glass does the work: amber where the light passes through, bright lines where it hits an edge.</p></div>
+    </div>
+    <div class="trio">
+      <figure class="frame"><div class="im"><img src="images/closed.webp" alt="Three-quarter view of the closed bottle" width="1200" height="1200" loading="lazy"></div><figcaption>Three-quarter</figcaption></figure>
+      <figure class="frame"><div class="im"><img src="images/low.webp" alt="Low angle view of the bottle" width="1200" height="1200" loading="lazy"></div><figcaption>Low angle</figcaption></figure>
+      <figure class="frame"><div class="im"><img src="images/top.webp" alt="High angle view looking down on the cap and shoulders" width="1200" height="1200" loading="lazy"></div><figcaption>From above</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <img src="images/desert-glow.webp" alt="" width="2172" height="724" loading="lazy">
+  <div class="cap pad"><div class="wrap"><p>The last light of the day, kept in a bottle.</p></div></div>
+</section>
+
+<div class="pad"><div class="wrap end">
+  <a class="back" href="../index.html#pack3d">← Packaging &amp; 3D</a>
+  <a class="next" href="../index.html#top"><span>Next</span><em>See all work</em></a>
+</div></div>
+
+</body>
+</html>
