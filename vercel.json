@@ -462,6 +462,21 @@
       "source": "/golden-hour/index.html",
       "destination": "/#golden-hour",
       "permanent": false
+    },
+    {
+      "source": "/dark-hour",
+      "destination": "/#dark-hour",
+      "permanent": false
+    },
+    {
+      "source": "/dark-hour/",
+      "destination": "/#dark-hour",
+      "permanent": false
+    },
+    {
+      "source": "/dark-hour/index.html",
+      "destination": "/#dark-hour",
+      "permanent": false
     }
   ]
 }
